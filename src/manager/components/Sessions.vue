@@ -69,7 +69,9 @@ export default {
   methods: {
     handleClear() {
       if (!this.actions["Clear"].disabled) {
-        this.clearSessions();
+        if (confirm("Are you sure you want to clear all sessions?")) {
+          this.clearSessions();
+        }
       }
     },
     addSessions(sessions) {
